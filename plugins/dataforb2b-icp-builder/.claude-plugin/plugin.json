@@ -1,0 +1,25 @@
+{
+  "name": "dataforb2b-icp-builder",
+  "displayName": "ICP Builder by DataForB2B",
+  "version": "1.0.0",
+  "description": "ICP builder for B2B sales teams: paste one profile URL and get your ideal customer profile with filter-ready values, your buyer personas and your writing voice, saved as a config the prospecting and account research skills read.",
+  "author": {
+    "name": "DataForB2B",
+    "url": "https://dataforb2b.ai"
+  },
+  "homepage": "https://dataforb2b.ai",
+  "repository": "https://github.com/DataForB2B/claude-plugins",
+  "license": "MIT",
+  "documentationUrl": "https://docs.dataforb2b.ai/get-started/claude-connector",
+  "privacyPolicyUrl": "https://dataforb2b.ai/privacy",
+  "keywords": [
+    "icp",
+    "ideal-customer-profile",
+    "persona",
+    "buyer-persona",
+    "gtm",
+    "go-to-market",
+    "onboarding",
+    "sales"
+  ]
+}

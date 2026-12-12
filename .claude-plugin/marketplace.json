@@ -1,0 +1,42 @@
+{
+  "name": "dataforb2b",
+  "owner": {
+    "name": "DataForB2B",
+    "url": "https://dataforb2b.ai"
+  },
+  "metadata": {
+    "description": "Prospecting, talent sourcing and deal sourcing skills on the DataForB2B connector."
+  },
+  "plugins": [
+    {
+      "name": "dataforb2b-prospecting",
+      "source": "./plugins/dataforb2b-prospecting",
+      "description": "Prospecting and lead generation for B2B sales: build target account and decision-maker lists from 150+ filters, find lookalikes of your best customers, rank accounts on funding, hiring and intent signals, size your market, and get leads with work emails."
+    },
+    {
+      "name": "dataforb2b-enrichment",
+      "source": "./plugins/dataforb2b-enrichment",
+      "description": "Enrichment and email finder for B2B leads: turn a list of names, companies or profile URLs into work emails, with identity checks before any spend, or turn work email addresses back into the people behind them. Lead enrichment and contact enrichment from a CSV."
+    },
+    {
+      "name": "dataforb2b-sales-intelligence",
+      "source": "./plugins/dataforb2b-sales-intelligence",
+      "description": "Sales intelligence and account research on any company: account plan, org chart, hiring and tech stack read, competitive battlecard. Every fact carries its source and date. For meeting prep, account planning and deal strategy."
+    },
+    {
+      "name": "dataforb2b-icp-builder",
+      "source": "./plugins/dataforb2b-icp-builder",
+      "description": "ICP builder for B2B sales teams: paste one profile URL and get your ideal customer profile with filter-ready values, your buyer personas and your writing voice, saved as a config the prospecting and account research skills read."
+    },
+    {
+      "name": "dataforb2b-recruiting",
+      "source": "./plugins/dataforb2b-recruiting",
+      "description": "Recruiting and talent sourcing: turn a hiring brief into a qualified candidate shortlist, map talent pools at competitors, find alumni and likely-to-move candidates, see who else is hiring the role, and draft outreach. Candidate sourcing for recruiters and hiring managers."
+    },
+    {
+      "name": "dataforb2b-deal-sourcing",
+      "source": "./plugins/dataforb2b-deal-sourcing",
+      "description": "Deal sourcing for venture capital and angel investors: screen startups against an investment thesis, spot companies about to raise, follow funds and co-investors, map a market with real counts, and find future founders early."
+    }
+  ]
+}

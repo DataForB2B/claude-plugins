@@ -1,0 +1,26 @@
+{
+  "name": "dataforb2b-enrichment",
+  "displayName": "Enrichment & Email Finder by DataForB2B",
+  "version": "1.0.0",
+  "description": "Enrichment and email finder for B2B leads: turn a list of names, companies or profile URLs into work emails, with identity checks before any spend, or turn work email addresses back into the people behind them. Lead enrichment and contact enrichment from a CSV.",
+  "author": {
+    "name": "DataForB2B",
+    "url": "https://dataforb2b.ai"
+  },
+  "homepage": "https://dataforb2b.ai",
+  "repository": "https://github.com/DataForB2B/claude-plugins",
+  "license": "MIT",
+  "documentationUrl": "https://docs.dataforb2b.ai/get-started/claude-connector",
+  "privacyPolicyUrl": "https://dataforb2b.ai/privacy",
+  "keywords": [
+    "enrichment",
+    "lead-enrichment",
+    "contact-enrichment",
+    "data-enrichment",
+    "email-finder",
+    "work-email",
+    "reverse-email-lookup",
+    "leads",
+    "csv"
+  ]
+}

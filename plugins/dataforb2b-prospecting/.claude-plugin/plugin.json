@@ -1,0 +1,28 @@
+{
+  "name": "dataforb2b-prospecting",
+  "displayName": "Prospecting & Lead Generation by DataForB2B",
+  "version": "1.0.0",
+  "description": "Prospecting and lead generation for B2B sales: build target account and decision-maker lists from 150+ filters, find lookalikes of your best customers, rank accounts on funding, hiring and intent signals, size your market, and get leads with work emails.",
+  "author": {
+    "name": "DataForB2B",
+    "url": "https://dataforb2b.ai"
+  },
+  "homepage": "https://dataforb2b.ai",
+  "repository": "https://github.com/DataForB2B/claude-plugins",
+  "license": "MIT",
+  "documentationUrl": "https://docs.dataforb2b.ai/get-started/claude-connector",
+  "privacyPolicyUrl": "https://dataforb2b.ai/privacy",
+  "keywords": [
+    "prospecting",
+    "lead-generation",
+    "leads",
+    "b2b-data",
+    "sales",
+    "intent-signals",
+    "buying-signals",
+    "tam",
+    "lookalikes",
+    "people-search",
+    "company-search"
+  ]
+}

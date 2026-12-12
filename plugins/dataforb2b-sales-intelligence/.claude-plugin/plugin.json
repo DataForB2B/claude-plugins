@@ -1,0 +1,26 @@
+{
+  "name": "dataforb2b-sales-intelligence",
+  "displayName": "Sales Intelligence & Account Research by DataForB2B",
+  "version": "1.0.0",
+  "description": "Sales intelligence and account research on any company: account plan, org chart, hiring and tech stack read, competitive battlecard. Every fact carries its source and date. For meeting prep, account planning and deal strategy.",
+  "author": {
+    "name": "DataForB2B",
+    "url": "https://dataforb2b.ai"
+  },
+  "homepage": "https://dataforb2b.ai",
+  "repository": "https://github.com/DataForB2B/claude-plugins",
+  "license": "MIT",
+  "documentationUrl": "https://docs.dataforb2b.ai/get-started/claude-connector",
+  "privacyPolicyUrl": "https://dataforb2b.ai/privacy",
+  "keywords": [
+    "sales-intelligence",
+    "account-research",
+    "account-plan",
+    "org-chart",
+    "battlecard",
+    "tech-stack",
+    "hiring-signals",
+    "meeting-prep",
+    "b2b-data"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "dataforb2b-deal-sourcing",
+  "displayName": "Deal Sourcing for VCs by DataForB2B",
+  "version": "1.0.0",
+  "description": "Deal sourcing for venture capital and angel investors: screen startups against an investment thesis, spot companies about to raise, follow funds and co-investors, map a market with real counts, and find future founders early.",
+  "author": {
+    "name": "DataForB2B",
+    "url": "https://dataforb2b.ai"
+  },
+  "homepage": "https://dataforb2b.ai",
+  "repository": "https://github.com/DataForB2B/claude-plugins",
+  "license": "MIT",
+  "documentationUrl": "https://docs.dataforb2b.ai/get-started/claude-connector",
+  "privacyPolicyUrl": "https://dataforb2b.ai/privacy",
+  "keywords": [
+    "deal-sourcing",
+    "venture-capital",
+    "vc",
+    "startups",
+    "investors",
+    "founders",
+    "market-map",
+    "funding",
+    "company-search"
+  ]
+}
