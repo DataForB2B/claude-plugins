@@ -1,6 +1,6 @@
 ---
 name: sales-prospecting
-description: Prospecting hub for DataForB2B. Opens by asking the GOAL, then routes to 7 playbooks - find new accounts and buyers, lookalikes of best customers, rank my accounts, intent and event leads, expansion radar, TAM builder, champion tracker (with a live job-change monitor). Iterative search, FIT x TIMING x WARMTH scoring, opt-in enrichment. Use for "find prospects", "build a lead list", "find companies that...", "decision makers at...", "companies like <customer>", "rank my accounts", "who's hot in my book", "who is talking about <topic>", "upsell targets", "how big is this market", "track champions who leave customers", or a product described with "who should I target".
+description: Prospecting hub for DataForB2B. Opens by asking the GOAL, then routes to 7 playbooks - find new accounts and buyers, lookalikes of best customers, rank my accounts, intent and event leads, expansion radar, TAM builder, champion tracker (who left your customers and where they landed). Iterative search, FIT x TIMING x WARMTH scoring, opt-in enrichment. Use for "find prospects", "build a lead list", "find companies that...", "decision makers at...", "companies like <customer>", "rank my accounts", "who's hot in my book", "who is talking about <topic>", "upsell targets", "how big is this market", "track champions who leave customers", or a product described with "who should I target".
 ---
 
 # Sales Prospecting
@@ -21,7 +21,7 @@ The prospecting hub. **Always open with: "What's your goal?"** and show the 7 pl
 4. **Intent and event leads**: "who is talking about <pain, competitor, conference> right now?"
 5. **Expansion radar**: "where can I grow inside my existing customers?"
 6. **TAM builder**: "how big is my market, with real numbers?"
-7. **Champion tracker**: "tell me when champions leave my customers" (list now, live monitor after)
+7. **Champion tracker**: "which champions left my customers, and where did they land?"
 
 ## HOW EVERY SEARCH RUNS (ground rules)
 
@@ -217,9 +217,9 @@ Rules:
 - A buyer count (people holding the buying title in the SAM) is a `search_people` count on the same traits via `current_company_*` columns plus the title group, with the same cap.
 - Then **$ = counts x ACV** (ACV from the config or the user). Offer breakdowns by size band, geography and stage. Show the user's own top-down figure next to it if they have one; never invent analyst numbers.
 
-### 7. Champion tracker (list now, monitor after)
+### 7. Champion tracker
 
-**Step 1: the list today.** Resolve customers to ids first (playbook 3 step 1).
+**Step 1: the list.** Resolve customers to ids first (playbook 3 step 1).
 
 ```json
 {"filters": {"op":"and","conditions":[
@@ -240,22 +240,7 @@ Gotchas:
 - The raw list is noisy. Drop: moves to the customer's parent, subsidiary or rebrand (nobody left); advisors, investors and board members; alumni whose customer job was not their last one before the move. Confirm before pitching "congrats".
 - With the actual champion names, skip the search: resolve each profile and check `experience[0]`.
 
-**Step 2: the monitor.** Monitors are plain REST, not a chat tool. A `job_change` monitor watches named people and posts to a webhook when one changes company, title or open-to-work status. Run step 1 or take the user's champion list, confirm it, show the request, **create only on an explicit yes**. State the cost first: 0.5 record per watched profile per day (200 champions = 100 a day).
-
-```bash
-curl -X POST https://api.dataforb2b.ai/monitors \
-  -H "api_key: YOUR_API_KEY" \
-  -H "content-type: application/json" \
-  -d '{
-    "signal": "job_change",
-    "watch": ["https://www.linkedin.com/in/jane-doe", "https://www.linkedin.com/in/john-roe"],
-    "url": "https://your-endpoint.example.com/champions"
-  }'
-```
-
-`GET /monitors` lists them, `GET /monitors/{id}/events` reads what fired, `DELETE /monitors/{id}` stops one. The user runs it with their own API key; never ask them to paste the key in the chat.
-
-**Step 3: output.** Person, was [role] at [customer], now [title] at [new company], landed [date]. Score the new company against the ICP (playbook 3 on its domain) so the "congrats" touch goes to those that can buy.
+**Step 2: output.** Person, was [role] at [customer], now [title] at [new company], landed [date]. Score the new company against the ICP (playbook 3 on its domain) so the "congrats" touch goes to those that can buy.
 
 ## SCORING: FIT x TIMING x WARMTH
 
@@ -295,7 +280,7 @@ Every column with its exact value formats is in `filters-reference.md`, next to 
 - **Contacts on request only.** Enrich when the user asked for emails, or after quoting the ceiling and getting a yes ("work emails for 40 people = at most 40 records, go?"). Then ONE `enrich_profiles` call (up to 100 identifiers) with `enrich_work_email: true` and `enrich_profile: false` (the full profile is on by default and bills 1 record per profile; the search rows already carry it). Failed profiles cost nothing. Enrich the qualified shortlist, never the raw pull.
 - **Junk filter always**: advisors, investors, board members, students, interns, titles that only contain the acronym ("CEO's Office"), the user's own colleagues, geography or role mismatches.
 - **Sources on every claim.** A signal on a row comes from a returned field, with its date. Inference is labeled. Profile rows carry `last_updated`: say how fresh the shortlist is.
-- Monitors and any external write need an explicit yes.
+- Any external write needs an explicit yes.
 - **Delivery, in this order:** (1) a 1 to 2 sentence recap: the ICP as interpreted (BUILD/DEPLOY/USE included), the filters in plain words, the pool size. No raw filter JSON unless asked. (2) The table, up to 25 rows, HOT before WARM before COLD:
 
 | Tier | Company | Size | Signal (dated) | Contact | Title | Work email | Why now |
@@ -322,11 +307,10 @@ Usage counts in records. Every response carries `records_used`: read it.
 | `search_posts` with `include` | 2 records per engager returned: set `engagement_count` deliberately |
 | `enrich_profiles` with `enrich_profile` (on by default) | 1 record per profile: pass `false` on a contacts-only run |
 | `enrich_profiles` with `enrich_github` | free |
-| `job_change` monitor | 0.5 record per watched profile per day |
 
 Accounts created before October 24, 2026 keep their previous rates. New accounts start with 200 free records.
 
 ## Tool dependencies
 
 - **DataForB2B connector** (`https://mcp-claude.dataforb2b.ai/mcp`, bundled with this plugin; setup at [docs.dataforb2b.ai/get-started/claude-connector](https://docs.dataforb2b.ai/get-started/claude-connector)): `search_company`, `search_people`, `typeahead`, `search_jobs`, `search_posts`, `enrich_profiles` (opt-in), `enrich_company`.
-- **DataForB2B REST API** (`api.dataforb2b.ai`) for the champion monitor and the free count endpoint: the skill prints the request, the user runs it with their own key.
+- **DataForB2B REST API** (`api.dataforb2b.ai`) for the free count endpoint: the skill prints the request, the user runs it with their own key.

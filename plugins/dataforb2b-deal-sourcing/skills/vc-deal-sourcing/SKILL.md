@@ -1,11 +1,11 @@
 ---
 name: vc-deal-sourcing
-description: Deal sourcing hub for DataForB2B. Opens by asking the GOAL, then routes to 8 playbooks - thesis screen, about-to-raise, bootstrapped gems, fund-following and co-invest, portfolio lookalikes, market map and counts, future founders (ex-operators of breakout companies, repeat founders, stealth builders), founder watch (with a live monitor). Iterative structured search, THESIS FIT x MOMENTUM x ACCESS scoring, opt-in founder enrichment, handoff to a table or CSV. Use for "deal sourcing", "find startups", "companies matching my thesis", "who just raised", "companies about to raise", "repeat founders", "future founders", "ex-Stripe founders", "portfolio lookalikes", "map this market", or when the user describes an investment thesis and asks who to look at.
+description: Deal sourcing hub for DataForB2B. Opens by asking the GOAL, then routes to 7 playbooks - thesis screen, about-to-raise, bootstrapped gems, fund-following and co-invest, portfolio lookalikes, market map and counts, future founders (ex-operators of breakout companies, repeat founders, stealth builders). Iterative structured search, THESIS FIT x MOMENTUM x ACCESS scoring, opt-in founder enrichment, handoff to a table or CSV. Use for "deal sourcing", "find startups", "companies matching my thesis", "who just raised", "companies about to raise", "repeat founders", "future founders", "ex-Stripe founders", "portfolio lookalikes", "map this market", or when the user describes an investment thesis and asks who to look at.
 ---
 
 # VC Deal Sourcing
 
-The deal sourcing hub. **Always open with: "What's your goal?"** and show the 8 playbooks, unless the request already names one (then confirm it in one line and run). Route, then run that playbook's recipe exactly, including the gotchas. Playbooks 1 to 6 source deals (`search_company`); 7 and 8 source founders (`search_people`).
+The deal sourcing hub. **Always open with: "What's your goal?"** and show the 7 playbooks, unless the request already names one (then confirm it in one line and run). Route, then run that playbook's recipe exactly, including the gotchas. Playbooks 1 to 6 source deals (`search_company`); 7 and 8 source founders (`search_people`).
 
 ## Step 0: context, the thesis (never blocks)
 
@@ -28,7 +28,6 @@ The deal sourcing hub. **Always open with: "What's your goal?"** and show the 8 
 5. **Portfolio lookalikes**: "companies like my winners, at today's entry stage"
 6. **Market map and counts**: "how many companies per sub-segment, stage and country, with real numbers?"
 7. **Future founders**: "ex-operators of breakout companies, repeat founders, stealth builders"
-8. **Founder watch**: "tell me when the people I track move or start something" (list now, live monitor after)
 
 ---
 
@@ -246,48 +245,9 @@ Drop the `past_job_end_year` condition when the exit date does not matter.
 
 **Repeat founders back in the arena:** `past_title like "Founder"` (with `past_job_end_year >=` to time the exit) + the currently-building block + optionally `num_total_jobs >= 3`. On-thesis via `current_company_category` or `current_company_keyword` phrase variants.
 
-**Alumni watchlist:** `past_company_id in [breakout ids]` + `is_currently_employed = false`, or senior `past_title` with a recent `past_job_end_year` + tiny `current_company_size`. Deliver as a track-list (coffee chats, not term sheets); it feeds playbook 8.
+**Alumni list:** `past_company_id in [breakout ids]` + `is_currently_employed = false`, or senior `past_title` with a recent `past_job_end_year` + tiny `current_company_size`. Deliver as a track-list (coffee chats, not term sheets).
 
 **Founders making noise:** `search_posts` with the niche keyword or launch language (`date_posted: "past_month"`, platform "linkedin" or "twitter"): authors announcing what they build are sourceable before any round shows. Cross-check them against the pedigree blocks. Keep `count` at 10.
-
-### 8. Founder watch (list now, monitor after)
-
-**Step 1: the list today.** Run playbook 7 (alumni watchlist or ex-operators) or take the user's own list of people, and confirm it.
-
-**Step 2: the monitor.** Monitors are plain REST, not a chat tool. Show the request, state its cost, **create only on an explicit yes**, and the user runs it with their own API key (never ask them to paste the key in the chat). Two signals fit.
-
-**A. `job_change` on a named list.** Posts a webhook event when a watched person changes company, title or open-to-work / hiring status (event types: `company_changed`, `position_changed`, `position_ended`, `new_company`, `open_to_work_changed`, `hiring_changed`). Cost: 0.5 record per watched profile per day (200 people = 100 records a day).
-
-```bash
-curl -X POST https://api.dataforb2b.ai/monitors \
-  -H "api_key: YOUR_API_KEY" \
-  -H "content-type: application/json" \
-  -d '{
-    "signal": "job_change",
-    "watch": ["https://www.linkedin.com/in/jane-doe", "https://www.linkedin.com/in/john-roe"],
-    "url": "https://your-endpoint.example.com/founder-watch",
-    "filters": {"to_title_includes": ["founder", "ceo", "stealth"]}
-  }'
-```
-
-`filters` is optional. `to_title_includes` keeps only events where the new title contains one of the strings (case-insensitive); `event_types` narrows to some of the event types above.
-
-**B. `founder_move`, market-wide.** No list to watch: it broadcasts founder discoveries across the market (event types: `stealth_join`, `fang_exit`, `refounder`, `top_school_founder`, `ai_lab_to_founder`, `faang_to_founder`, `unicorn_to_founder`). No per-profile daily charge.
-
-```bash
-curl -X POST https://api.dataforb2b.ai/monitors \
-  -H "api_key: YOUR_API_KEY" \
-  -H "content-type: application/json" \
-  -d '{
-    "signal": "founder_move",
-    "url": "https://your-endpoint.example.com/founder-moves",
-    "filters": {"event_types": ["refounder", "ai_lab_to_founder", "unicorn_to_founder"]}
-  }'
-```
-
-Also: `GET /signals` (catalog), `GET /monitors`, `GET /monitors/{id}/events` (what fired), `POST /monitors/{id}/targets` with `{"watch": [...]}` (add people to a `job_change` monitor), `DELETE /monitors/{id}`. An optional `secret` in the create body signs the deliveries.
-
-**Step 3: output rows.** Person, pedigree, what changed, date. Screen each new company against the thesis (playbook 1 on its domain) before calling it a lead.
 
 ---
 
@@ -330,7 +290,7 @@ The full list of columns with their exact value formats is in `filters-reference
 - **Apply exactly the filters asked.** Extra signals are offered, never added silently.
 - **Search data first, contacts on request.** Enrichment runs only when the user asked for contacts, or after quoting the ceiling and getting a yes ("work emails for 30 founders = at most 30 records, go?"). Then ONE `enrich_profiles` call (up to 100 identifiers) with `enrich_work_email: true` and `enrich_profile: false` (the full profile is on by default and bills 1 record each). Failures cost nothing. Enrich the shortlist only.
 - **Sources on every claim.** A signal on a row comes from a returned field, with its date; inference is labeled. Profile rows carry `last_updated`: say how fresh the shortlist is.
-- Monitors and any external write need an explicit yes.
+- Any external write needs an explicit yes.
 - **Delivery, in this order:** (1) a 1 to 2 sentence recap: the thesis as interpreted, the branch, the filters in plain words, pool size, ranking signal. No raw filter JSON unless asked. (2) The table, up to 25 rows, strongest signal first.
 
 Deals (playbooks 1 to 6):
@@ -345,7 +305,7 @@ Founders (playbooks 7 and 8):
 |---|---|---|---|---|---|---|---|
 | TRACK | [Jane Doe](profile url) | Stripe, Product Lead 5y | Co-Founder | [Acme Vector](company website) | Berlin | Building 8 months, hiring founding eng | Infra operator turned founder, thesis-core |
 
-  Both links are ALWAYS present: Company to its website (or its company page URL), the person to `links.linkedin`. "Why it fits" ties the row to the thesis and the signal in one line. Above 25 rows, write a CSV (website and profile URL as their own columns) and keep the top 10 in chat. (3) One line of next steps: deepen a screen, pull contacts (on approval), or monitor the pool (playbook 8).
+  Both links are ALWAYS present: Company to its website (or its company page URL), the person to `links.linkedin`. "Why it fits" ties the row to the thesis and the signal in one line. Above 25 rows, write a CSV (website and profile URL as their own columns) and keep the top 10 in chat. (3) One line of next steps: deepen a screen, or pull contacts (on approval).
 - **Drafted text** (intro notes, outreach): no em dashes, no "delve" / "leverage" / "streamline", no filler.
 - **Rendered output** only on request: nothing truncated, no emojis, tiers as text, a small "Powered by DataForB2B" footer linking to dataforb2b.ai.
 
@@ -364,12 +324,10 @@ Usage counts in records. Every response carries `records_used`: read it rather t
 | `search_jobs` | 0.25 record per posting returned |
 | `search_posts` | 3 records per post returned |
 | `search_posts` with `include` | 2 records per engager returned: set `engagement_count` deliberately |
-| `job_change` monitor | 0.5 record per watched profile per day |
-| `founder_move` monitor | no per-profile daily charge |
 
 Rates are those of current plans; older accounts may differ, hence `records_used`. New accounts start with 200 free records.
 
 ## Tool dependencies
 
 - **DataForB2B connector** (`https://mcp-claude.dataforb2b.ai/mcp`, bundled with this plugin; setup at [docs.dataforb2b.ai/get-started/claude-connector](https://docs.dataforb2b.ai/get-started/claude-connector)): `search_company`, `search_people`, `typeahead`, `enrich_company`, `search_jobs`, `search_posts`, `enrich_profiles` (opt-in).
-- **DataForB2B REST API** (`api.dataforb2b.ai`) for the founder-watch monitors and the free count endpoint: the skill prints a ready-to-run request, the user runs it with their own key after an explicit yes.
+- **DataForB2B REST API** (`api.dataforb2b.ai`) for the free count endpoint: the skill prints a ready-to-run request, the user runs it with their own key after an explicit yes.
