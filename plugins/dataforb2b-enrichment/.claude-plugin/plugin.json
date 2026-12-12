@@ -12,6 +12,8 @@
   "license": "MIT",
   "documentationUrl": "https://docs.dataforb2b.ai/get-started/claude-connector",
   "privacyPolicyUrl": "https://dataforb2b.ai/privacy",
+  "termsOfServiceUrl": "https://dataforb2b.ai/terms",
+  "supportUrl": "https://docs.dataforb2b.ai",
   "keywords": [
     "enrichment",
     "lead-enrichment",
