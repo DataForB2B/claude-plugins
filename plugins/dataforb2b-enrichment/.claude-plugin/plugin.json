@@ -1,7 +1,7 @@
 {
   "name": "dataforb2b-enrichment",
   "displayName": "Enrichment & Email Finder by DataForB2B",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Enrichment and email finder for B2B leads: turn a list of names, companies or profile URLs into work emails, with identity checks before any spend, or turn work email addresses back into the people behind them. Lead enrichment and contact enrichment from a CSV.",
   "author": {
     "name": "DataForB2B",
